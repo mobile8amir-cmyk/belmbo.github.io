@@ -1,0 +1,177 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site.title }}</title>
+    <meta name="description" content="{{ site.description }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="./favicon.png" type="image/png">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#home" class="logo"><img src="./favicon.png" alt="MG"></a>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certificates">Certificates</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>    
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>محقق هان ریاضی</h1>
+            <h2>3 مورد از افراد تاریخی</h2>
+            <p>ریاضی دان</p>
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="https://github.com/sorna-fast" class="btn btn-secondary" target="_blank">GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                {% for project in site.projects %}
+                <div class="project-card">
+                    <h3>{{ project.name }}</h3>
+                    <p>{{ project.desc }}</p>
+                    <div class="tags">
+                        {% for tag in project.tags %}
+                        <span class="tag">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ project.url }}" target="_blank" class="project-link">View Code →</a>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="view-all-link">
+                <a href="https://github.com/sorna-fast?tab=repositories" target="_blank" class="btn btn-primary">
+                    More Projects →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certificates Section -->
+    <section id="certificates" class="certificates">
+        <div class="container">
+            <h2 class="section-title">Certificates</h2>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-org="all">All Certificates</button>
+                <button class="filter-btn" data-org="harvard">Harvard</button>
+                <button class="filter-btn" data-org="linkedin">LinkedIn</button>
+                <button class="filter-btn" data-org="tvto">TVTO</button>
+            </div>
+            <div class="certificates-slider-wrapper">
+                <div class="certificates-track" id="certSlider"></div>
+            </div>
+            <div class="slider-controls">
+                <button class="control-btn" id="pauseBtn"> Pause</button>
+                <button class="control-btn" id="speedBtn">⚡ Speed Up</button>
+            </div>
+            <div class="view-all-link">
+                <a href="https://github.com/sorna-fast/sorna-fast/tree/master/Certificate" target="_blank"
+                    class="btn btn-primary">
+                    View All Certificates on GitHub →
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <img src="./profile.png" alt="Masoud Ghasemi" class="profile-img">
+                <div class="about-text">
+                    <h3>Backend & AI Developer</h3>
+                    <p style="direction: ltr; text-align: left;">Designing scalable APIs, database management systems,
+                        and AI models using Python, Django, and TensorFlow. Proven track record in medical diagnostics
+                        and computer vision, achieving 98%+ accuracy.</p>
+                    <p>Currently pursuing Bachelor of Computer Engineering at Payam Noor University. Passionate about
+                        building intelligent systems that solve real-world problems.</p>
+                    <h3 style="margin-top: 30px;">University Education</h3>
+                    <div class="education-item">
+                        <h4>Computer Engineering Student</h4>
+                        <p><strong>Payam Noor University</strong></p>
+                        <p>Bachelor's Degree (B.Sc.) - In Progress</p>
+                        <p>2023 - Present</p>
+                    </div>
+                    <h3 style="margin-top: 30px;">Key Skills</h3>
+                    <div class="skills-list">
+                        {% assign skills =
+                        "Python,Django,FastAPI,TensorFlow-Keras,Scikit-Learn,SQL,MongoDB,Pandas,NumPy,Data Analysis,Git"
+                        | split: "," %}
+                        {% for skill in skills %}
+                        <span class="skill-item">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+                </div>
+                <div class="contact-item">
+                    <h3>Phone</h3>
+                    <a href="tel:{{ site.phone }}">{{ site.phone }}</a>
+                </div>
+                <div class="contact-item">
+                    <h3>LinkedIn</h3>
+                    <a href="https://linkedin.com/in/{{ site.linkedin }}" target="_blank">
+                        linkedin.com/in/{{ site.linkedin }}
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <h3>Telegram</h3>
+                    <a href="https://t.me/Masoud_Ghasemi_sorna_fast" target="_blank">
+                        @Masoud_Ghasemi_sorna_fast
+                    </a>
+                </div>
+            </div>
+            <div class="view-all-link">
+                <a href="https://github.com/sorna-fast" target="_blank" class="btn btn-primary">
+                    View All Projects on GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Masoud Ghasemi (sorna-fast).</p>
+        </div>
+    </footer>
+    <script src="./main.js"></script>
+</body>
+
+</html>
